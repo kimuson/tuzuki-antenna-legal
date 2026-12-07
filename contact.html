@@ -26,6 +26,23 @@ a { color:var(--teal); }
 .note { color:var(--muted); font-size:13px; }
 footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px;
   text-align:center; padding:24px 20px 40px; }
+/* 個人情報の取得に関する同意 */
+.consent-box { max-height:320px; overflow-y:auto; background:#fff; border:1px solid var(--line);
+  border-radius:12px; padding:18px 20px; font-size:13px; line-height:1.8; }
+.consent-box:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+.consent-title { font-weight:700; font-size:15px; margin:0 0 8px; }
+.consent-box dl { margin:0; }
+.consent-box dt { font-weight:700; margin-top:12px; }
+.consent-box dd { margin:2px 0 0; }
+.consent-box .consent-note { margin:14px 0 0; padding-top:10px; border-top:1px solid var(--line); }
+.consent-check { display:flex; align-items:flex-start; gap:10px; margin:14px 0 4px;
+  font-size:15px; font-weight:600; cursor:pointer; }
+.consent-check input { width:20px; height:20px; margin:4px 0 0; flex-shrink:0; accent-color:var(--teal); cursor:pointer; }
+.consent-alert { color:#b91c1c; font-size:14px; font-weight:600; margin:0 0 4px; }
+.contact { margin-top:16px; }
+.mail-btn { display:inline-block; margin-top:20px; padding:10px 24px; border-radius:999px;
+  background:var(--teal); color:#fff; font-weight:700; text-decoration:none; }
+.mail-btn[aria-disabled="true"] { opacity:.4; cursor:not-allowed; }
 </style>
 </head>
 <body>
@@ -38,18 +55,62 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px;
 <main>
 
 <p>つづきアンテナに関するご質問・ご意見・不具合のご報告、掲載内容についてのご連絡は、以下の窓口で承ります。アプリをご利用中の方、掲載元の方、どなたからのご連絡もお受けしています。</p>
+<p>お問い合わせの前に、下の「個人情報の取得に関する同意について」をご確認のうえ、同意の欄にチェックを入れてください。</p>
+
+<div class="consent-box" role="region" aria-labelledby="consent-title" tabindex="0">
+  <p class="consent-title" id="consent-title">個人情報の取得に関する同意について</p>
+  <dl>
+    <dt>事業者の名称</dt>
+    <dd>株式会社NEXASPARK</dd>
+    <dt>個人情報保護管理者の氏名又は職名、所属及び連絡先</dt>
+    <dd>個人情報保護管理者：代表取締役　木村優太<br>
+    メール：<a href="mailto:support@nexaspark.org">support@nexaspark.org</a></dd>
+    <dt>個人情報の利用目的</dt>
+    <dd>地域情報アプリ「つづきアンテナ」に関するお問い合わせ（ご質問・ご意見・不具合のご報告、掲載内容に関するご連絡（掲載の停止・訂正のご依頼を含む）、アプリへの掲載のご希望）に回答・対応するため</dd>
+    <dt>個人情報の第三者提供について</dt>
+    <dd>取得した個人情報は法令等による場合を除いて第三者に提供することはありません。</dd>
+    <dt>個人情報の取扱いの委託について</dt>
+    <dd>取得した個人情報の取扱いの全部又は一部を委託することがあります。</dd>
+    <dt>個人情報を与えなかった場合に生じる結果</dt>
+    <dd>個人情報のご提供は任意です。ただし、お問い合わせに必要な個人情報をご提供いただけない場合は、お問い合わせ内容に回答できない可能性があります。</dd>
+    <dt>保有個人データの開示等及び問い合わせ窓口について</dt>
+    <dd>ご本人からの請求により、当社が保有する保有個人データに関する開示、利用目的の通知、内容の訂正・追加又は削除、利用停止、消去及び第三者提供の停止、第三者提供記録の開示に応じます。<br>
+    ご連絡窓口は、下記「当社の個人情報の取扱いに関する苦情、相談等の問合せ先」を参照してください。</dd>
+    <dt>本人が容易に認識できない方法による個人情報の取得</dt>
+    <dd>クッキーやウェブビーコン等を用いるなどして、本人が容易に認識できない方法による個人情報の取得は行っておりません。</dd>
+    <dt>個人情報の安全管理措置について</dt>
+    <dd>取得した個人情報については、漏洩、滅失又はき損の防止と是正、その他個人情報の安全管理のために必要かつ適切な措置を講じます。<br>
+    お問い合わせにおいて取得した個人情報は、当社内において保管期間を定め、保管期間経過後は削除又は破棄いたします。</dd>
+    <dt>個人情報保護方針</dt>
+    <dd>当社ホームページの<a href="https://www.nexaspark.jp/privacy" target="_blank" rel="noopener">個人情報保護方針</a>をご覧ください。</dd>
+    <dt>当社の個人情報の取扱いに関する苦情、相談等の問合せ先</dt>
+    <dd>【個人情報お問い合わせ窓口】<br>
+    個人情報保護管理者：代表取締役　木村優太<br>
+    住所：神奈川県横浜市都筑区中川中央1丁目21番3号<br>
+    メール：<a href="mailto:support@nexaspark.org">support@nexaspark.org</a></dd>
+  </dl>
+  <p class="consent-note">※お客様との通話は、内容確認の目的で録音させていただく場合がございます。</p>
+</div>
+
+<label class="consent-check" for="consent">
+  <input type="checkbox" id="consent">
+  <span>上記「個人情報の取得に関する同意について」に同意する</span>
+</label>
+<p class="consent-alert" id="consent-alert" role="alert" hidden>メールを送る前に、上の「同意する」にチェックを入れてください。</p>
 
 <div class="contact">
   <dl>
     <dt>運営</dt>
     <dd>株式会社NEXASPARK つづきアンテナ運営担当</dd>
     <dt>メールアドレス</dt>
-    <dd><a href="mailto:yuta.kimura@nexaspark.org">yuta.kimura@nexaspark.org</a></dd>
+    <dd>yuta.kimura@nexaspark.org</dd>
     <dt>受付時間</dt>
     <dd>平日 10:00–18:00（土日祝を除く）</dd>
   </dl>
+  <a class="mail-btn" href="mailto:yuta.kimura@nexaspark.org" data-requires-consent>メールで問い合わせる</a>
 </div>
-<p class="note" style="margin-top:12px">お問い合わせの内容によっては、返信までに数営業日いただく場合があります。</p>
+<p class="note" style="margin-top:12px">お問い合わせの内容によっては、返信までに数営業日いただく場合があります。<br>
+※メールでお問い合わせいただく場合も、上記「個人情報の取得に関する同意について」に同意のうえお送りください。</p>
 
 <h2>掲載内容に関するご連絡</h2>
 <p>つづきアンテナは、公的機関や地域メディアが公開している情報を集めて、見出しと要約のみを掲載しています。掲載の停止・訂正のご依頼、提供元としての掲載についてのご相談も、上記のメールアドレスまでお送りください。掲載中の情報源は<a href="./index.html#contact">トップページ</a>に一覧を掲載しています。</p>
@@ -65,9 +126,36 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px;
 </main>
 
 <footer>
-  株式会社NEXASPARK<br>
-  お問い合わせ: <a href="mailto:yuta.kimura@nexaspark.org">yuta.kimura@nexaspark.org</a>
+  株式会社NEXASPARK
 </footer>
+
+<script>
+// 同意欄にチェックが入るまで「メールで問い合わせる」を押せないようにする。
+// JavaScript が無効な環境ではボタンはそのまま使える（同意のお願いは本文に記載）。
+(function () {
+  var box = document.getElementById('consent');
+  var alertEl = document.getElementById('consent-alert');
+  var links = document.querySelectorAll('[data-requires-consent]');
+  function sync() {
+    for (var i = 0; i < links.length; i++) {
+      if (box.checked) links[i].removeAttribute('aria-disabled');
+      else links[i].setAttribute('aria-disabled', 'true');
+    }
+    if (box.checked) alertEl.hidden = true;
+  }
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function (e) {
+      if (box.checked) return;
+      e.preventDefault();
+      alertEl.hidden = false;
+      box.focus();
+    });
+  }
+  box.addEventListener('change', sync);
+  window.addEventListener('pageshow', sync);
+  sync();
+})();
+</script>
 
 </body>
 </html>
